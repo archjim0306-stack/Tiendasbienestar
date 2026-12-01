@@ -9,7 +9,7 @@
 
 const CFG = window.APP_CONFIG || {};
 const FB_VERSION = '10.12.2';
-const DEFAULT_LOGO = 'icons/logo.png';
+const DEFAULT_LOGO = 'logo.png';
 
 /* ---------- utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -148,7 +148,7 @@ const Local = {
   subscribeOrders(cb) { this.orderListeners.push(cb); cb(LS.get('tb_pedidos', [])); return () => { this.orderListeners = this.orderListeners.filter(f => f !== cb); }; },
   async updateOrder(id, data) { const p = LS.get('tb_pedidos', []).map(x => x.id === id ? { ...x, ...data } : x); LS.set('tb_pedidos', p); this.emitOrders(); },
   async deleteOrder(id) { LS.set('tb_pedidos', LS.get('tb_pedidos', []).filter(x => x.id !== id)); this.emitOrders(); },
-  async login(pass) { const stored = LS.get('tb_admin_hash', null) || await sha('admin123'); return (await sha(pass)) === stored; },
+  async login(pass) { const stored = LS.get('tb_admin_hash', null) || await sha('Bien385tar'); return (await sha(pass)) === stored; },
   async changePass(oldP, newP) {
     if (!(await this.login(oldP))) throw new Error('La contraseña actual no es correcta');
     LS.set('tb_admin_hash', await sha(newP));
@@ -940,7 +940,7 @@ function admTienda(body) {
     <div class="panel"><h4>Logotipo</h4>
       <p class="hint">Se muestra redondo en la esquina superior izquierda. Usa una imagen cuadrada.</p>
       ${imgPicker('logo', c.logo || DEFAULT_LOGO, { round: true, logo: true })}
-      <p class="hint">Si lo quitas se usa el logotipo original. El ícono de la pantalla de inicio del teléfono se cambia en la carpeta <b>icons/</b> del repositorio.</p></div>
+      <p class="hint">Si lo quitas se usa el logotipo original. El ícono de la pantalla de inicio del teléfono se cambia en la carpeta <b></b> del repositorio.</p></div>
     <div class="panel"><h4>Datos de la tienda</h4>
       <label class="f">Nombre de la tienda<input name="nombre" required maxlength="60" value="${esc(c.nombre)}"></label>
       <label class="f">Lema<input name="lema" maxlength="60" value="${esc(c.lema)}"></label>
@@ -993,7 +993,7 @@ function admSeguridad(body) {
       <button class="btn">Actualizar contraseña</button></form></div>
     <div class="panel"><h4>Estado</h4>
       <p style="margin:0">Modo: <b>${B.mode === 'firebase' ? 'En línea (Firebase)' : 'Demo (solo este dispositivo)'}</b></p>
-      ${B.mode === 'local' ? '<p class="hint" style="margin-top:8px">Contraseña inicial del modo demo: admin123</p>' : `<p class="hint" style="margin-top:8px">Usuario: ${esc(CFG.ADMIN_EMAIL)}</p>`}
+      ${B.mode === 'local' ? '<p class="hint" style="margin-top:8px">Contraseña inicial del modo demo: Bien385tar</p>' : `<p class="hint" style="margin-top:8px">Usuario: ${esc(CFG.ADMIN_EMAIL)}</p>`}
       <p style="margin:6px 0 0">Pedidos pendientes de envío en este dispositivo: <b>${outbox().length}</b></p></div>`;
   $('#sf').onsubmit = async e => {
     e.preventDefault(); const f = e.target;

@@ -18,12 +18,12 @@ App web instalable (PWA) para vender productos por departamentos, con tamaños y
 
 ## 1. Subir a GitHub Pages
 
-1. Crea un repositorio nuevo en GitHub (ej. `tienda-bienestar`).
-2. Sube **todos** los archivos de esta carpeta (incluida la carpeta `icons/`).
+1. Crea un repositorio público llamado `tienda-bienestar`.
+2. **Add file → Upload files** y sube los 14 archivos de esta carpeta (todos van sueltos, sin carpetas).
 3. En el repositorio: **Settings → Pages → Source: Deploy from a branch → `main` / `(root)` → Save**.
-4. En 1–2 minutos tu tienda estará en `https://TU-USUARIO.github.io/tienda-bienestar/`.
+4. En 1–2 minutos tu tienda estará en `https://archjim0306-stack.github.io/tienda-bienestar/`.
 
-Sin más pasos, la app funciona en **modo demo**: todo se guarda en el dispositivo donde se abre (útil para probar). Contraseña del panel en modo demo: **admin123** (cámbiala en *Seguridad*).
+Sin más pasos, la app funciona en **modo demo**: todo se guarda en el dispositivo donde se abre (útil para probar). Contraseña del panel en modo demo: **Bien385tar** (cámbiala en *Seguridad*).
 
 ## 2. Conectar Firebase (para recibir los pedidos de tus clientes)
 
@@ -36,7 +36,7 @@ En modo demo cada teléfono guarda sus propios datos, así que no te llegarían 
 5. **Configuración del proyecto (⚙️) → Tus apps → Web (`</>`)** → registra la app y copia el objeto `firebaseConfig`.
 6. Abre `config.js`, pega ese objeto en `FIREBASE:` y pon tu correo en `ADMIN_EMAIL`.
 7. **Firestore → Reglas**: pega el contenido de `firestore.rules`, cambia `admin@tutienda.com` por tu correo y **Publicar**.
-8. En **Authentication → Settings → Authorized domains** agrega `TU-USUARIO.github.io`.
+8. En **Authentication → Settings → Authorized domains** agrega `archjim0306-stack.github.io`.
 9. Sube el `config.js` actualizado a GitHub.
 
 La primera vez que entres al panel (5 toques → tu contraseña de Firebase) se cargan los departamentos y productos de ejemplo para que los edites.
@@ -54,11 +54,11 @@ La primera vez que entres al panel (5 toques → tu contraseña de Firebase) se 
 | Qué | Dónde |
 |---|---|
 | Productos, departamentos, ofertas, avisos, recargas, contacto, Conócenos, logotipo | Panel de control (5 toques en el logo) |
-| Ícono de la pantalla de inicio del teléfono | Reemplaza los PNG de `icons/` (mismo nombre y tamaño) |
+| Ícono de la pantalla de inicio del teléfono | Reemplaza `icon-192.png`, `icon-512.png`, `maskable-512.png` y `apple-touch-icon.png` (mismo nombre y tamaño) |
 | Colores | Variables al inicio de `styles.css` (`--vino`, `--crema`) |
 | Nombre de la app instalada | `manifest.webmanifest` |
 
-Después de cambiar archivos, sube la versión en `sw.js` (`const VERSION = 'tb-v1.0.2'`) para que los teléfonos descarguen la actualización.
+Después de cambiar archivos, sube la versión en `sw.js` (`const VERSION = 'tb-v1.1.1'`) para que los teléfonos descarguen la actualización.
 
 ## Archivos
 
@@ -70,5 +70,5 @@ config.js             Firebase y correo de administradora
 sw.js                 Funcionamiento sin internet
 manifest.webmanifest  Instalación en el teléfono
 firestore.rules       Reglas de seguridad de Firebase
-icons/                Logotipo e íconos
+*.png                 Logotipo e íconos
 ```

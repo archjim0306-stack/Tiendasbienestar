@@ -1,10 +1,10 @@
 rules_version = '2';
-// Reemplaza admin@tutienda.com por el MISMO correo que pusiste en config.js (ADMIN_EMAIL)
+// Reemplaza erikajmzmtz77@gmail.com por el MISMO correo que pusiste en config.js (ADMIN_EMAIL)
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function esAdmin() {
-      return request.auth != null && request.auth.token.email == 'admin@tutienda.com';
+      return request.auth != null && request.auth.token.email == 'erikajmzmtz77@gmail.com';
     }
 
     // Catálogo: cualquiera lo lee, solo la administradora lo edita
