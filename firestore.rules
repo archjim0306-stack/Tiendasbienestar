@@ -1,0 +1,34 @@
+rules_version = '2';
+// Reemplaza admin@tutienda.com por el MISMO correo que pusiste en config.js (ADMIN_EMAIL)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@tutienda.com';
+    }
+
+    // Catálogo: cualquiera lo lee, solo la administradora lo edita
+    match /tienda/{doc}         { allow read: if true; allow write: if esAdmin(); }
+    match /departamentos/{doc}  { allow read: if true; allow write: if esAdmin(); }
+    match /productos/{doc}      { allow read: if true; allow write: if esAdmin(); }
+    match /avisos/{doc}         { allow read: if true; allow write: if esAdmin(); }
+    match /conocenos/{doc}      { allow read: if true; allow write: if esAdmin(); }
+
+    // Pedidos: los clientes solo pueden CREAR; solo la administradora los ve y edita
+    match /pedidos/{id} {
+      allow create: if request.resource.data.estado == 'nuevo'
+        && request.resource.data.cliente is string
+        && request.resource.data.cliente.size() > 1
+        && request.resource.data.cliente.size() <= 80
+        && request.resource.data.telefono is string
+        && request.resource.data.telefono.size() == 10
+        && request.resource.data.entrega is string
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 100
+        && request.resource.data.total is number
+        && request.resource.data.creado == request.time;
+      allow read, update, delete: if esAdmin();
+    }
+  }
+}
