@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-wrap">
+      <div class="sp-orbit"><i class="sp-tail"></i><span class="sp-star">✦</span></div>
+      <img id="spLogo" class="sp-logo" src="logo.png" alt="">
+    </div>
+  </div>
+  <script>
+    window.__splashT0 = Date.now();
+    try {
+      var c = JSON.parse(localStorage.getItem('tb_cache') || localStorage.getItem('tb_db') || 'null');
+      if (c && c.config && c.config.logo) document.getElementById('spLogo').src = c.config.logo;
+    } catch (e) {}
+  </script>
   <header class="top">
     <button class="logo-btn" id="logoBtn" aria-label="Menú de la tienda">
       <img id="logoImg" src="logo.png" alt="Logotipo">

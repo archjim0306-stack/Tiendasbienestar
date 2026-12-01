@@ -1,5 +1,5 @@
 /* Service worker: permite usar la app sin internet */
-const VERSION = 'tb-v1.1.0';
+const VERSION = 'tb-v1.2.0';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './config.js', './manifest.webmanifest',
   './logo.png', './icon-192.png', './icon-512.png',

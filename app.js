@@ -287,7 +287,7 @@ function applyCatalog(d) {
   if (USE_FIREBASE) { try { localStorage.setItem('tb_cache', JSON.stringify({ config: S.config, departamentos: S.departamentos, productos: S.productos, avisos: S.avisos, conocenos: S.conocenos })); } catch {} }
   S.loaded = true;
   renderBrand(); render();
-  if (firstPaint && S.avisos.length) { firstPaint = false; setTimeout(showOpeningAvisos, 400); }
+  if (firstPaint && S.avisos.length) { firstPaint = false; setTimeout(showOpeningAvisos, splashRemaining() + 500); }
 }
 function renderBrand() {
   const c = S.config;
@@ -1021,7 +1021,16 @@ async function connect() {
   } finally { connecting = false; }
 }
 
+/* ---------- pantalla de inicio ---------- */
+const SPLASH_MS = 3400; // dos vueltas de la estrella fugaz
+const splashRemaining = () => { const el = document.getElementById('splash'); if (!el || el.classList.contains('out')) return 0; return Math.max(0, SPLASH_MS - (Date.now() - (window.__splashT0 || Date.now()))); };
+function hideSplash() {
+  const el = document.getElementById('splash'); if (!el) return;
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 700); }, splashRemaining());
+}
+
 (function boot() {
+  hideSplash();
   renderNet(); renderPending(); renderCartCount();
   const cache = LS.get('tb_cache', null);
   if (cache) applyCatalog(cache);
